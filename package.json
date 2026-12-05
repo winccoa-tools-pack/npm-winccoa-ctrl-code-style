@@ -1,6 +1,6 @@
 {
   "name": "@winccoa-tools-pack/npm-winccoa-ctrl-code-style",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "CLI and API to check/format WinCC OA CTL sources via WCCOActrl and astyle.ctl",
   "author": "winccoa-tools-pack",
   "license": "MIT",
@@ -55,12 +55,12 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
     "globals": "^17.12.0",
-    "markdownlint": "^0.41.1",
-    "markdownlint-cli": "^0.49.1",
+    "markdownlint": "^0.42.0",
+    "markdownlint-cli": "^0.50.0",
     "prettier": "^3.9.6",
     "ts-node": "^10.9.1",
     "tsx": "^4.23.13",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0"
   },
   "overrides": {
