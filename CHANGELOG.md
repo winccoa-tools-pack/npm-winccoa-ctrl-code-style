@@ -5,6 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-09
+
+### Changed
+
+- deps-dev(deps-dev): bump globals from 17.14.0 to 17.15.0 (#80)
+- deps-dev(deps-dev): bump the dev-tools group with 2 updates (#79)
+- deps-dev(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#78)
+- deps-dev(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#77)
+- align .github files and scripts with the template (#76)
+- keep approvals on develop when a PR branch is updated (#75)
+
+## [0.2.2] - 2026-12-02
+
+### Fixed
+
+- use client-id instead of the deprecated app-id for the bot token (#66)
+- ignore TypeScript 7 and ESLint 10 updates until the lint tooling supports them (#64)
+- consolidate prerelease routing and preserve release versions (#35)
+
+### Changed
+
+- deps-dev(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (#73)
+- bump @winccoa-tools-pack/npm-winccoa-core (#72)
+- deps-dev(deps-dev): bump @types/node (#71)
+- bump @winccoa-tools-pack/npm-winccoa-register-project (#70)
+- deps-dev(deps-dev): bump markdownlint-cli from 0.50.0 to 0.50.1 (#69)
+- align .github files and scripts with the template (#68)
+- prefer REPO_ADMIN_TOKEN over the bot app token for merges and branch updates (#67)
+- deps-dev(deps-dev): bump typescript from 5.9.3 to 6.0.3 (#60)
+- use the winccoa-tools-pack-bot app token for automated PR actions (#65)
+- run integration tests manually and warn on limited test coverage (#62)
+- auto-release patch and minor releases (#61)
+- align .github with template-npm-shared-library (#59)
+- deps-dev(deps-dev): bump markdownlint from 0.42.1 to 0.42.2 (#54)
+- deps-dev(deps-dev): bump typescript-eslint from 8.72.2 to 8.73.0 (#56)
+- deps-dev(deps-dev): bump markdownlint from 0.42.0 to 0.42.1 (#51)
+- deps-dev(deps-dev): bump typescript-eslint from 8.72.1 to 8.72.2 (#53)
+- deps-dev(deps-dev): bump prettier (#52)
+- deps-dev(deps-dev): bump globals from 17.13.0 to 17.14.0 (#50)
+
 ## [0.2.1] - 2026-10-18
 
 ### Added
