@@ -24,6 +24,7 @@ export interface ParsedCliArgs {
     reportFormat?: ReportFormat;
     reportFile?: string;
     reportRoot?: string;
+    changedFilesDir?: string;
 }
 
 export function printUsage(): void {
@@ -50,6 +51,7 @@ export function printUsage(): void {
             '  --report-format <format>     sarif or gitlab (requires --report-file)',
             '  --report-file <path>         Machine-readable output artifact',
             '  --report-root <path>         Checkout root for report paths (default: CWD)',
+            '  --changed-files-dir <path>   Export original, formatted and patch copies of changed files',
             '  -t, --timeout <ms>           WCCOActrl timeout in ms (default: 120000)',
             '  -h, --help                   Show this help',
             '',
@@ -109,6 +111,7 @@ export function parseArgs(argv: string[]): ParsedCliArgs | null {
     let reportFormat: ReportFormat | undefined;
     let reportFile: string | undefined;
     let reportRoot: string | undefined;
+    let changedFilesDir: string | undefined;
 
     let i = 2;
     while (i < args.length) {
@@ -160,14 +163,16 @@ export function parseArgs(argv: string[]): ParsedCliArgs | null {
                 break;
             }
             case '--report-file':
-            case '--report-root': {
+            case '--report-root':
+            case '--changed-files-dir': {
                 const value = args[++i];
                 if (!value || value.startsWith('-')) {
                     process.stderr.write(`Error: Missing path for ${flag}.\n`);
                     return null;
                 }
                 if (flag === '--report-file') reportFile = value;
-                else reportRoot = value;
+                else if (flag === '--report-root') reportRoot = value;
+                else changedFilesDir = value;
                 break;
             }
             case '-t':
@@ -212,6 +217,7 @@ export function parseArgs(argv: string[]): ParsedCliArgs | null {
         reportFormat,
         reportFile,
         reportRoot,
+        changedFilesDir,
     };
 }
 
@@ -255,6 +261,7 @@ export async function main(argv: string[] = process.argv): Promise<number> {
             reportFormat: parsed.reportFormat,
             reportFile: parsed.reportFile,
             reportRoot: parsed.reportRoot,
+            changedFilesDir: parsed.changedFilesDir,
         };
 
         process.stderr.write(

@@ -6,7 +6,7 @@ import type { StyleCheckOptions, StyleCheckResult } from './types';
 import { getAstyleScriptPath, resolveStyleCheckProjectPath } from './paths';
 import { registerWorkerProjectWithStyleCheck, resolveWinCCOAVersion } from './register';
 import { collectSources, sourceDiff } from './sources';
-import { formattingFindings, writeReport } from './reports';
+import { formattingFindings, writeChangedFiles, writeReport } from './reports';
 import type { StyleFinding } from './reports';
 
 const DEFAULT_TIMEOUT = 120_000;
@@ -65,8 +65,13 @@ export async function runStyleCheck(options: StyleCheckOptions): Promise<StyleCh
         throw new Error('reportFormat must be sarif or gitlab');
     }
     const reportFile = options.reportFile ? path.resolve(options.reportFile) : undefined;
+    const changedFilesDir = options.changedFilesDir
+        ? path.resolve(options.changedFilesDir)
+        : undefined;
     if (reportFile) fs.rmSync(reportFile, { force: true });
-    const needsComparison = options.showDiff !== false || Boolean(options.reportFormat);
+    if (changedFilesDir) fs.rmSync(changedFilesDir, { recursive: true, force: true });
+    const needsComparison =
+        options.showDiff !== false || Boolean(options.reportFormat) || Boolean(changedFilesDir);
     const version = resolveWinCCOAVersion(options.version);
     // Always absolute: CTRL cannot use CWD-relative source trees.
     const projectPath = path.resolve(options.projectPath);
@@ -124,6 +129,7 @@ export async function runStyleCheck(options: StyleCheckOptions): Promise<StyleCh
         projectPath,
         sourcePath,
         configPath,
+        changedFilesDir,
         applyChanges,
         skippedFiles: skipped,
         findings,
@@ -132,6 +138,8 @@ export async function runStyleCheck(options: StyleCheckOptions): Promise<StyleCh
     if (files.length === 0) {
         if (options.reportFormat && reportFile)
             writeReport(options.reportFormat, reportFile, findings);
+        if (changedFilesDir)
+            writeChangedFiles(changedFilesDir, options.reportRoot ?? process.cwd(), []);
         return { ...base, success: true, exitCode: 0, stdout: skippedLog, stderr: '', diff: '' };
     }
 
@@ -174,6 +182,18 @@ export async function runStyleCheck(options: StyleCheckOptions): Promise<StyleCh
             if (formatCode !== 0) {
                 diagnosticError = `\nUnable to generate formatter diff (exit ${formatCode}).\n${formatter.stdOut ?? ''}\n${formatter.stdErr ?? ''}`;
             }
+        }
+        if (changedFilesDir) {
+            const changedEntries = files.map((filePath, index) => ({
+                filePath,
+                original: originals[index],
+                formatted: fs.readFileSync(formattedFiles[index], 'utf8'),
+            }));
+            writeChangedFiles(
+                changedFilesDir,
+                options.changedFilesDirRoot ?? options.reportRoot ?? process.cwd(),
+                changedEntries,
+            );
         }
         if (options.reportFormat && reportFile) {
             if (

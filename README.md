@@ -113,6 +113,21 @@ files are omitted. Clean checks write empty reports; execution failures do not
 produce misleading clean reports. Existing report artifacts are removed at run
 start. `--no-diff` suppresses console patches but not report generation.
 
+## Changed-file artifacts
+
+Use `--changed-files-dir <path>` to export the files that astyle would change:
+
+```bash
+winccoa-ctrl-style check ./src/Squirt -v 3.21 \
+  --changed-files-dir .artifacts/ctl-style-changed-files
+```
+
+The directory contains `original/<repo-relative-path>`,
+`formatted/<repo-relative-path>`, `diffs/<repo-relative-path>.patch`, and
+`changed-files.json`. Clean checks still create an empty manifest.
+
+The API equivalent is `changedFilesDir: '<path>'`.
+
 Read the [DevOps reporting guide](docs/devops-reporting.md) for API usage,
 release prerequisites, exit-code handling, permissions and publication details.
 Adapt the [GitHub workflow](examples/github-sarif.yml),

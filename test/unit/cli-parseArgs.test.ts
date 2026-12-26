@@ -19,6 +19,13 @@ test('parseArgs: returns null for --help', () => {
     assert.equal(parsed, null);
 });
 
+test('parseArgs: changed-files directory', () => {
+    const parsed = parseArgs([
+        'node', 'cli.ts', 'check', '.', '--changed-files-dir', '.artifacts/ctl-style',
+    ]);
+    assert.equal(parsed?.changedFilesDir, '.artifacts/ctl-style');
+});
+
 test('parseArgs: reports require a supported format and output path', () => {
     const args = ['node', 'cli.ts', 'check', '.'];
     const parsed = parseArgs([...args, '--report-format', 'sarif', '--report-file', 'style.sarif', '--report-root', '.']);
