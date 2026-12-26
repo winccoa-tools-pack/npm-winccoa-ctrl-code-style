@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { structuredPatch } from 'diff';
+import { sourceDiff } from './sources';
 
 export type ReportFormat = 'sarif' | 'gitlab';
 export interface StyleFinding {
@@ -10,6 +11,59 @@ export interface StyleFinding {
     ruleId: string;
     message: string;
     fingerprint: string;
+}
+
+export interface ChangedFileArtifact {
+    path: string;
+    original: string;
+    formatted: string;
+    diff: string;
+}
+
+export function writeChangedFiles(
+    outputDir: string,
+    root: string,
+    entries: Array<{ filePath: string; original: string; formatted: string }>,
+): ChangedFileArtifact[] {
+    fs.rmSync(outputDir, { recursive: true, force: true });
+    fs.mkdirSync(outputDir, { recursive: true });
+
+    const manifest: ChangedFileArtifact[] = [];
+    for (const entry of entries) {
+        const relative = path.relative(path.resolve(root), entry.filePath).replace(/\\/g, '/');
+        if (relative === '..' || relative.startsWith('../') || path.isAbsolute(relative)) {
+            throw new Error(`Changed file is outside artifact root: ${entry.filePath}`);
+        }
+        if (entry.original === entry.formatted) continue;
+
+        const originalPath = path.join(outputDir, 'original', relative);
+        const formattedPath = path.join(outputDir, 'formatted', relative);
+        const diffPath = path.join(outputDir, 'diffs', relative + '.patch');
+        fs.mkdirSync(path.dirname(originalPath), { recursive: true });
+        fs.mkdirSync(path.dirname(formattedPath), { recursive: true });
+        fs.mkdirSync(path.dirname(diffPath), { recursive: true });
+        fs.writeFileSync(originalPath, entry.original, 'utf8');
+        fs.writeFileSync(formattedPath, entry.formatted, 'utf8');
+        fs.writeFileSync(
+            diffPath,
+            sourceDiff(entry.filePath, entry.original, entry.formatted),
+            'utf8',
+        );
+
+        manifest.push({
+            path: relative,
+            original: path.relative(outputDir, originalPath).replace(/\\/g, '/'),
+            formatted: path.relative(outputDir, formattedPath).replace(/\\/g, '/'),
+            diff: path.relative(outputDir, diffPath).replace(/\\/g, '/'),
+        });
+    }
+
+    fs.writeFileSync(
+        path.join(outputDir, 'changed-files.json'),
+        JSON.stringify({ changedFiles: manifest }, null, 2) + '\n',
+        'utf8',
+    );
+    return manifest;
 }
 
 export function formattingFindings(
