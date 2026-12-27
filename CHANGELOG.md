@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.5] - 2026-12-27
+
+### Added
+
+- export changed CTRL files as artifacts (#99)
+
+### Fixed
+
+- auto-merge major Dependabot updates (#90)
+
+### Changed
+
+- pin PR activity workflow to v1.0.0 (#102)
+- bump @winccoa-tools-pack/npm-winccoa-core (#96)
+- deps-dev(deps-dev): bump tsx from 4.23.15 to 4.23.16 (#93)
+- bump @winccoa-tools-pack/npm-winccoa-register-project (#95)
+- deps-dev(deps-dev): bump prettier (#92)
+- deps-dev(deps-dev): bump typescript-eslint from 8.75.0 to 8.76.0 (#94)
+- add pull request activity labels (#91)
+- bump crazy-max/ghaction-github-labeler from 6 to 7 (#85)
+
 ## [0.2.4] - 2026-12-16
 
 ### Changed

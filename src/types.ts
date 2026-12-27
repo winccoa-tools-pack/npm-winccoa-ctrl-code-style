@@ -9,6 +9,10 @@ export interface StyleCheckOptions {
     /** Optional machine-readable report; reportFile is required when set. */
     reportFormat?: import('./reports').ReportFormat;
     reportFile?: string;
+    /** Optional directory for original, formatted and patch copies of changed CTL files. */
+    changedFilesDir?: string;
+    /** Checkout/source root used for paths in the changed-files manifest. */
+    changedFilesDirRoot?: string;
     /** Checkout root for portable report paths. Defaults to process.cwd(). */
     reportRoot?: string;
     /**
@@ -102,6 +106,8 @@ export interface StyleCheckResult {
 
     /** Absolute paths excluded from this run. */
     skippedFiles: string[];
+    /** Absolute changed-file artifact directory, when requested. */
+    changedFilesDir?: string;
     findings: import('./reports').StyleFinding[];
     reportFile?: string;
 }
